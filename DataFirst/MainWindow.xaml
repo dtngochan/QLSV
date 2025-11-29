@@ -1,0 +1,68 @@
+﻿<Window x:Class="DataFirst.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DataFirst"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Hệ thống"/>
+            <MenuItem Header="Quản lý"/>
+            <MenuItem Header="Trợ giúp"/>
+        </Menu>
+        <StatusBar DockPanel.Dock="Bottom">Sẵn sàng</StatusBar>
+        <Grid Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <GroupBox Header="Thông tin sinh viên" Grid.Column="0">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Label Content="Mã số sinh viên (MSSV):" Grid.Row="0" Grid.Column="0" />
+                    <TextBox x:Name="txtMSSV" Grid.Row="0" Grid.Column="1" Margin="0 5"/>
+                    <Label Content="Họ tên:" Grid.Row="1" Grid.Column="0"/>
+                    <TextBox x:Name="txtHoTen"  Grid.Row="1" Grid.Column="1" Margin="0 5"/>
+                    <Label Content="Địa chỉ:" Grid.Row="2" Grid.Column="0"/>
+                    <TextBox x:Name="txtDiaChi" Grid.Row="2" Grid.Column="1" Height="50" Margin="0 5"/>
+                    <Label Content="Giới tính:" Grid.Row="3" Grid.Column="0"/>
+                    <StackPanel x:Name="cbGioiTinh"  Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="5">
+                        <RadioButton x:Name="rbNam" Content="Nam"/>
+                        <RadioButton x:Name="rbNu" Content="Nữ"/>
+                    </StackPanel>
+                    <Label Content="Chọn lớp học:" Grid.Row="4" Grid.Column="0"/>
+                    <ComboBox x:Name="cbLopHoc" Grid.Row="4" Grid.Column="1">
+                        <ComboBoxItem x:Name="cbKTPM01" Content="KTPM01"/>
+                        <ComboBoxItem x:Name="cbKTPM02" Content="KTPM02"/>
+                        <ComboBoxItem x:Name="cbVNTT01" Content="CNTT01"/>
+                    </ComboBox>
+                    
+                    <DataGrid x:Name="dgSinhVien" Grid.Row="5" Grid.ColumnSpan="2" Margin="5" AutoGenerateColumns="False" Height="150">
+                        
+                    </DataGrid>
+                </Grid>
+            </GroupBox>
+            <GroupBox Header="Chức năng" Grid.Column="1">
+                <WrapPanel Margin="10">
+                    <Button Content="Thêm" Width="100" Margin="5 5 5 5" Click="Button_Them"/>
+                    <Button Content="Sửa" Width="100" Margin="5 5 5 5" Click="Button_Sua"/>
+                    <Button Content="Xóa" Width="100" Margin="5 5 5 5" Click="Button_Xoa"/>
+                    <Button Content="Tìm kiếm" Width="100" Margin="5 5 5 5" Click="Button_TìmKiem"/>
+                </WrapPanel>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</Window>
